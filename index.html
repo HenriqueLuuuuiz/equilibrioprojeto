@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Equilíbrio: site de autocuidado com dicas para mulheres e homens, ensinamentos básicos, dicas de academia e planos de acompanhamento.">
+  <title>Equilíbrio | Site de Autocuidado</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Links de salto para quem navega pelo teclado ou leitor de tela -->
+  <a class="skip-link" href="#conteudo" accesskey="1">Pular para o conteúdo principal</a>
+  <a class="skip-link" href="#menu" accesskey="2">Ir para o menu</a>
+
+  <!-- ===================== CABEÇALHO ===================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Equilíbrio, ir para o início">
+        <span class="brand-mark" aria-hidden="true">E</span>
+        <span class="brand-name">Equilíbrio</span>
+      </a>
+
+      <button id="btn-menu" class="btn-icon menu-toggle" aria-expanded="false" aria-controls="menu">
+        <span class="sr-only">Abrir menu</span>
+        <span aria-hidden="true">Menu</span>
+      </button>
+
+      <nav id="menu" class="main-nav" aria-label="Navegação principal">
+        <ul>
+          <li><a href="#basico">Básico</a></li>
+          <li><a href="#perfil">Para você</a></li>
+          <li><a href="#academia">Academia</a></li>
+          <li><a href="#habitos">Hábitos</a></li>
+          <li><a href="#planos">Planos</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button id="btn-tema" class="btn-icon" aria-pressed="false" title="Alternar modo claro e escuro">
+          <span id="tema-rotulo">Modo escuro</span>
+        </button>
+        <button id="btn-acess" class="btn-icon btn-acess" aria-expanded="false" aria-controls="painel-acess" accesskey="3">
+          Acessibilidade
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== PAINEL DE ACESSIBILIDADE ===================== -->
+  <aside id="painel-acess" class="a11y-panel" role="dialog" aria-labelledby="acess-titulo" hidden>
+    <div class="a11y-head">
+      <h2 id="acess-titulo">Acessibilidade</h2>
+      <button id="fechar-acess" class="btn-icon" aria-label="Fechar painel de acessibilidade">Fechar</button>
+    </div>
+
+    <div class="a11y-group">
+      <p class="a11y-label" id="lbl-fonte">Tamanho do texto</p>
+      <div class="btn-row" role="group" aria-labelledby="lbl-fonte">
+        <button class="btn-small" data-acao="fonte-menos" aria-label="Diminuir texto">A-</button>
+        <button class="btn-small" data-acao="fonte-reset" aria-label="Tamanho padrão do texto">A</button>
+        <button class="btn-small" data-acao="fonte-mais" aria-label="Aumentar texto">A+</button>
+        <span id="fonte-valor" class="a11y-valor" aria-live="polite">100%</span>
+      </div>
+    </div>
+
+    <div class="a11y-group">
+      <p class="a11y-label" id="lbl-visual">Visual</p>
+      <div class="toggle-list" role="group" aria-labelledby="lbl-visual">
+        <button class="toggle" data-toggle="contraste" aria-pressed="false">Alto contraste</button>
+        <button class="toggle" data-toggle="cinza" aria-pressed="false">Escala de cinza</button>
+        <button class="toggle" data-toggle="links" aria-pressed="false">Destacar links</button>
+        <button class="toggle" data-toggle="imagens" aria-pressed="false">Ocultar imagens</button>
+        <button class="toggle" data-toggle="cursor" aria-pressed="false">Cursor grande</button>
+        <button class="toggle" data-toggle="guia" aria-pressed="false">Guia de leitura</button>
+      </div>
+    </div>
+
+    <div class="a11y-group">
+      <p class="a11y-label" id="lbl-leitura">Leitura</p>
+      <div class="toggle-list" role="group" aria-labelledby="lbl-leitura">
+        <button class="toggle" data-toggle="dislexia" aria-pressed="false">Fonte para dislexia</button>
+        <button class="toggle" data-toggle="espaco" aria-pressed="false">Mais espaçamento</button>
+        <button class="toggle" data-toggle="animacoes" aria-pressed="false">Pausar animações</button>
+      </div>
+    </div>
+
+    <div class="a11y-group">
+      <p class="a11y-label" id="lbl-voz">Leitura em voz alta</p>
+      <div class="btn-row" role="group" aria-labelledby="lbl-voz">
+        <button class="btn-small" id="btn-ler">Ler a página</button>
+        <button class="btn-small" id="btn-parar">Parar</button>
+      </div>
+    </div>
+
+    <button class="btn btn-outline" id="btn-resetar-acess">Restaurar configurações</button>
+    <p class="a11y-note">Atalhos: Alt+1 conteúdo, Alt+2 menu, Alt+3 acessibilidade (em alguns navegadores use Alt+Shift).</p>
+  </aside>
+
+  <div id="guia-leitura" class="reading-guide" aria-hidden="true" hidden></div>
+
+  <main id="conteudo" tabindex="-1">
+
+    <!-- ===================== INÍCIO ===================== -->
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">Autocuidado para o dia a dia</p>
+          <h1>Cuidar de você não é luxo. É a base de tudo.</h1>
+          <p class="lead">O Equilíbrio reúne dicas simples e confiáveis sobre sono, alimentação, movimento, saúde mental e academia, com conteúdos pensados para mulheres, para homens e para quem está começando agora.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#basico">Começar pelo básico</a>
+            <a class="btn btn-outline" href="#planos">Ver planos</a>
+          </div>
+          <ul class="hero-stats" aria-label="Resumo do site">
+            <li><strong>6</strong> pilares básicos</li>
+            <li><strong>6</strong> dicas por perfil</li>
+            <li><strong>3</strong> planos</li>
+          </ul>
+        </div>
+        <figure class="hero-figure">
+          <img src="img/hero.svg" alt="Ilustração de uma pessoa meditando em frente a um sol e colinas verdes" width="640" height="400">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== ENSINAMENTOS BÁSICOS ===================== -->
+    <section id="basico" class="section">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Ensinamentos básicos</p>
+          <h2>Os 6 pilares do autocuidado</h2>
+          <p class="section-sub">Antes de qualquer rotina avançada, o corpo e a mente precisam do básico bem feito. Comece por aqui.</p>
+        </header>
+
+        <div class="grid cards-3">
+          <article class="card">
+            <img src="img/sono.svg" alt="Lua e estrelas sobre fundo azul e roxo" loading="lazy" width="640" height="400">
+            <div class="card-body">
+              <span class="tag">Pilar 1</span>
+              <h3>Sono de qualidade</h3>
+              <p>Dormir bem é quando o corpo se recupera e o cérebro organiza a memória. Adultos costumam precisar de 7 a 9 horas por noite.</p>
+              <ul class="check-list">
+                <li>Durma e acorde em horários parecidos</li>
+                <li>Evite telas na última hora antes de deitar</li>
+                <li>Deixe o quarto escuro e fresco</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="img/agua.svg" alt="Gota de água sobre ondas em tons de azul e verde" loading="lazy" width="640" height="400">
+            <div class="card-body">
+              <span class="tag">Pilar 2</span>
+              <h3>Hidratação</h3>
+              <p>A água ajuda na concentração, na digestão e na pele. Muitas vezes a sede é confundida com cansaço ou fome.</p>
+              <ul class="check-list">
+                <li>Mantenha uma garrafa sempre por perto</li>
+                <li>Beba ao longo do dia, não só de uma vez</li>
+                <li>Observe a cor da urina: clara é bom sinal</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="img/comida.svg" alt="Tigela com frutas coloridas e folhas verdes" loading="lazy" width="640" height="400">
+            <div class="card-body">
+              <span class="tag">Pilar 3</span>
+              <h3>Alimentação equilibrada</h3>
+              <p>Não existe alimento mágico. O que funciona é variedade, cores no prato e comida de verdade na maior parte das refeições.</p>
+              <ul class="check-list">
+                <li>Inclua frutas, legumes e verduras todos os dias</li>
+                <li>Prefira comida caseira a ultraprocessados</li>
+                <li>Coma devagar e preste atenção na fome</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="img/movimento.svg" alt="Figura estilizada correndo sobre fundo laranja" loading="lazy" width="640" height="400">
+            <div class="card-body">
+              <span class="tag">Pilar 4</span>
+              <h3>Movimento diário</h3>
+              <p>Você não precisa de academia para se mexer. Caminhar, subir escadas e alongar já fazem diferença para o humor e a saúde do coração.</p>
+              <ul class="check-list">
+                <li>Meta inicial: 30 minutos de caminhada na maioria dos dias</li>
+                <li>Levante a cada hora se trabalha sentado</li>
+                <li>Escolha uma atividade de que você goste</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="img/mente.svg" alt="Flor de lótus branca sobre fundo roxo e rosa" loading="lazy" width="640" height="400">
+            <div class="card-body">
+              <span class="tag">Pilar 5</span>
+              <h3>Saúde mental</h3>
+              <p>Cuidar da mente inclui descansar, ter pausas, conversar e pedir ajuda quando preciso. Sentir cansaço emocional é humano.</p>
+              <ul class="check-list">
+                <li>Reserve alguns minutos por dia só para você</li>
+                <li>Pratique respiração lenta quando estiver ansioso</li>
+                <li>Procure um profissional se o mal-estar durar semanas</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="img/pele.svg" alt="Sol e frasco de protetor solar sobre fundo coral" loading="lazy" width="640" height="400">
+            <div class="card-body">
+              <span class="tag">Pilar 6</span>
+              <h3>Higiene e pele</h3>
+              <p>Uma rotina curta e constante vale mais do que dez produtos usados sem critério. O protetor solar é o item mais importante.</p>
+              <ul class="check-list">
+                <li>Lave o rosto de manhã e à noite</li>
+                <li>Use hidratante adequado ao seu tipo de pele</li>
+                <li>Aplique protetor solar todos os dias</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <!-- Rotina básica em 4 passos -->
+        <div class="routine">
+          <h3>Rotina mínima de 4 passos</h3>
+          <ol class="steps">
+            <li><strong>Manhã:</strong> beba um copo de água, lave o rosto e passe protetor solar.</li>
+            <li><strong>Dia:</strong> faça pausas para se levantar e caminhe por pelo menos 10 minutos.</li>
+            <li><strong>Tarde:</strong> inclua uma fruta ou castanhas no lanche e respire fundo por 2 minutos.</li>
+            <li><strong>Noite:</strong> reduza as telas, prepare o dia seguinte e vá dormir no horário.</li>
+          </ol>
+        </div>
+
+        <!-- Perguntas frequentes -->
+        <div class="faq">
+          <h3>Perguntas frequentes</h3>
+          <details>
+            <summary>Preciso fazer tudo isso de uma vez?</summary>
+            <p>Não. Escolha um pilar, pratique por duas semanas e só depois adicione outro. Mudanças pequenas e constantes duram mais.</p>
+          </details>
+          <details>
+            <summary>As dicas do site substituem uma consulta?</summary>
+            <p>Não. O conteúdo é educativo e geral. Em caso de dor, doença, uso de medicamentos ou dúvidas específicas, procure um profissional de saúde.</p>
+          </details>
+          <details>
+            <summary>Autocuidado é egoísmo?</summary>
+            <p>Não. Quem cuida de si tem mais energia e paciência para cuidar de quem ama e para dar conta das responsabilidades.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ABAS: MULHERES E HOMENS + PESQUISA ===================== -->
+    <section id="perfil" class="section section-alt">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Para você</p>
+          <h2>Autocuidado por perfil</h2>
+          <p class="section-sub">Escolha uma aba e use a pesquisa para encontrar rapidamente o assunto que procura.</p>
+        </header>
+
+        <form class="search" role="search" aria-label="Pesquisar dicas" onsubmit="return false">
+          <label for="busca">Pesquisar dicas na aba selecionada</label>
+          <div class="search-row">
+            <input type="search" id="busca" name="busca" placeholder="Ex.: sono, pele, exames, estresse" autocomplete="off">
+            <button type="button" class="btn btn-outline" id="limpar-busca">Limpar</button>
+          </div>
+          <p id="busca-status" class="search-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="tabs">
+          <div class="tab-list" role="tablist" aria-label="Escolha o perfil">
+            <button role="tab" id="tab-mulheres" aria-controls="painel-mulheres" aria-selected="true" tabindex="0">Mulheres</button>
+            <button role="tab" id="tab-homens" aria-controls="painel-homens" aria-selected="false" tabindex="-1">Homens</button>
+          </div>
+
+          <!-- Painel mulheres -->
+          <div role="tabpanel" id="painel-mulheres" aria-labelledby="tab-mulheres" class="tab-panel">
+            <div class="grid cards-3">
+              <article class="card card-text" data-busca="exames preventivos saúde ginecológica papanicolau mamografia consulta">
+                <span class="tag">Prevenção</span>
+                <h3>Exames preventivos em dia</h3>
+                <p>Consultas ginecológicas e exames como o preventivo (Papanicolau) e a mamografia ajudam a detectar problemas cedo. A idade e a frequência certas variam: converse com seu médico.</p>
+              </article>
+              <article class="card card-text" data-busca="ciclo menstrual tpm cólica sintomas acompanhar">
+                <span class="tag">Ciclo</span>
+                <h3>Conheça seu ciclo</h3>
+                <p>Anotar datas e sintomas em um calendário ou aplicativo ajuda a prever a TPM, planejar a rotina e perceber mudanças que merecem avaliação médica.</p>
+              </article>
+              <article class="card card-text" data-busca="pele rosto protetor solar hidratante limpeza skincare">
+                <span class="tag">Pele</span>
+                <h3>Rotina de pele simples</h3>
+                <p>Limpeza suave, hidratante e protetor solar com FPS 30 ou mais, reaplicado ao longo do dia, formam uma base eficiente. Evite misturar muitos ativos sem orientação.</p>
+              </article>
+              <article class="card card-text" data-busca="saúde mental sobrecarga dupla jornada limites estresse descanso">
+                <span class="tag">Mente</span>
+                <h3>Sobrecarga e limites</h3>
+                <p>Trabalho, casa e família podem pesar. Dividir tarefas, dizer não quando necessário e reservar tempo livre protegem sua saúde mental.</p>
+              </article>
+              <article class="card card-text" data-busca="musculação força ossos osteoporose treino cálcio">
+                <span class="tag">Corpo</span>
+                <h3>Treino de força e ossos</h3>
+                <p>A musculação fortalece músculos e ossos, o que é importante ao longo da vida. Treinar força não deixa ninguém "masculinizada": é saúde.</p>
+              </article>
+              <article class="card card-text" data-busca="sono hormônios descanso rotina noite dormir energia">
+                <span class="tag">Sono</span>
+                <h3>Sono e energia ao longo do mês</h3>
+                <p>Mudanças hormonais podem afetar o sono. Rotina fixa, jantar leve e quarto escuro ajudam a manter a energia em todas as fases do ciclo.</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Painel homens -->
+          <div role="tabpanel" id="painel-homens" aria-labelledby="tab-homens" class="tab-panel" hidden>
+            <div class="grid cards-3">
+              <article class="card card-text" data-busca="check-up exames próstata colesterol pressão consulta preventivo">
+                <span class="tag">Prevenção</span>
+                <h3>Check-up não é frescura</h3>
+                <p>Muitos homens só procuram o médico quando algo já está ruim. Pressão, glicemia e colesterol devem ser avaliados com regularidade, e o exame de próstata deve ser discutido com o médico na idade indicada.</p>
+              </article>
+              <article class="card card-text" data-busca="saúde mental pedir ajuda ansiedade depressão estigma terapia estresse">
+                <span class="tag">Mente</span>
+                <h3>Pedir ajuda é força</h3>
+                <p>Ansiedade e tristeza prolongada não são sinal de fraqueza. Conversar com amigos, familiares ou um psicólogo faz parte do autocuidado.</p>
+              </article>
+              <article class="card card-text" data-busca="pele barba protetor solar rosto limpeza cabelo higiene">
+                <span class="tag">Pele e barba</span>
+                <h3>Pele, barba e cabelo</h3>
+                <p>Lave o rosto, hidrate e use protetor solar todo dia. Para quem usa barba, lavar e hidratar também a pele por baixo evita irritação e coceira.</p>
+              </article>
+              <article class="card card-text" data-busca="sono dormir descanso rotina energia cansaço">
+                <span class="tag">Sono</span>
+                <h3>Durma o suficiente</h3>
+                <p>Dormir pouco prejudica humor, foco, treino e saúde do coração. Trate o sono como compromisso e não como o que sobra do dia.</p>
+              </article>
+              <article class="card card-text" data-busca="cardio coração exercício caminhada corrida pressão sedentarismo">
+                <span class="tag">Corpo</span>
+                <h3>Cuide do coração</h3>
+                <p>Combine exercícios de força com atividade aeróbica, como caminhada rápida, bicicleta ou corrida. Reduzir cigarro e álcool também protege o coração.</p>
+              </article>
+              <article class="card card-text" data-busca="amizades relacionamentos isolamento conversar social conexão">
+                <span class="tag">Social</span>
+                <h3>Mantenha suas amizades</h3>
+                <p>Conversar com amigos reduz o estresse e o isolamento. Combine um encontro, uma partida ou um treino em grupo com regularidade.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ACADEMIA ===================== -->
+    <section id="academia" class="section">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Academia</p>
+          <h2>Comece e continue treinando</h2>
+          <p class="section-sub">Dicas para quem está entrando na academia e ferramentas simples para organizar sua rotina.</p>
+        </header>
+
+        <div class="academia-grid">
+          <figure class="academia-fig">
+            <img src="img/academia.svg" alt="Halter com anilhas sobre fundo escuro" loading="lazy" width="640" height="400">
+          </figure>
+          <div class="academia-tips">
+            <h3>O que mais ajuda</h3>
+            <ul class="check-list">
+              <li><strong>Consistência vence intensidade:</strong> treinar 3 vezes por semana por meses supera uma semana pesada e desistência.</li>
+              <li><strong>Técnica antes de carga:</strong> aprenda o movimento com peso leve e peça orientação a um profissional de educação física.</li>
+              <li><strong>Aquecimento e alongamento:</strong> 5 a 10 minutos antes de começar reduzem o risco de lesão.</li>
+              <li><strong>Descanso:</strong> o músculo se recupera e cresce fora do treino. Durma bem e respeite os dias de folga.</li>
+              <li><strong>Alimentação e água:</strong> coma proteínas, carboidratos e vegetais e beba água durante o treino.</li>
+              <li><strong>Suplementos:</strong> não são obrigatórios. Se tiver interesse, converse antes com um nutricionista.</li>
+              <li><strong>Registre a evolução:</strong> anote cargas e repetições para ver o progresso.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid cards-2 tools">
+          <!-- Calculadora de água -->
+          <section class="tool" aria-labelledby="t-agua">
+            <h3 id="t-agua">Calculadora de água diária</h3>
+            <p class="tool-desc">Estimativa geral de 35 ml por kg de peso. Em dias quentes ou de treino, a necessidade aumenta.</p>
+            <form id="form-agua" novalidate>
+              <label for="peso-agua">Seu peso (kg)</label>
+              <input type="number" id="peso-agua" min="20" max="300" step="0.1" inputmode="decimal" placeholder="Ex.: 70" required>
+              <p class="field-error" id="erro-agua" role="alert"></p>
+              <button type="submit" class="btn btn-primary">Calcular</button>
+            </form>
+            <p class="result" id="res-agua" role="status" aria-live="polite"></p>
+          </section>
+
+          <!-- Calculadora de IMC -->
+          <section class="tool" aria-labelledby="t-imc">
+            <h3 id="t-imc">Calculadora de IMC</h3>
+            <p class="tool-desc">O IMC é apenas um indicador geral e não considera massa muscular. Só um profissional pode avaliar sua saúde.</p>
+            <form id="form-imc" novalidate>
+              <div class="two-cols">
+                <div>
+                  <label for="peso-imc">Peso (kg)</label>
+                  <input type="number" id="peso-imc" min="20" max="300" step="0.1" inputmode="decimal" placeholder="70" required>
+                </div>
+                <div>
+                  <label for="altura-imc">Altura (cm)</label>
+                  <input type="number" id="altura-imc" min="100" max="250" step="1" inputmode="numeric" placeholder="170" required>
+                </div>
+              </div>
+              <p class="field-error" id="erro-imc" role="alert"></p>
+              <button type="submit" class="btn btn-primary">Calcular</button>
+            </form>
+            <p class="result" id="res-imc" role="status" aria-live="polite"></p>
+          </section>
+        </div>
+
+        <!-- Montador de treino semanal -->
+        <section class="tool tool-wide" aria-labelledby="t-treino">
+          <h3 id="t-treino">Monte sua semana de treino</h3>
+          <p class="tool-desc">Escolha quantos dias por semana você consegue treinar e veja uma sugestão de divisão para iniciantes.</p>
+          <form id="form-treino" class="inline-form">
+            <div>
+              <label for="dias-treino">Dias por semana</label>
+              <select id="dias-treino">
+                <option value="2">2 dias</option>
+                <option value="3" selected>3 dias</option>
+                <option value="4">4 dias</option>
+                <option value="5">5 dias</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Ver sugestão</button>
+          </form>
+          <div id="res-treino" class="treino-lista" aria-live="polite"></div>
+          <p class="note">Sugestão educativa. Antes de começar, avalie sua saúde com um médico e peça orientação de um profissional de educação física.</p>
+        </section>
+      </div>
+    </section>
+
+    <!-- ===================== CARROSSEL ===================== -->
+    <section id="habitos" class="section section-alt">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Pequenos hábitos</p>
+          <h2>Hábito do dia</h2>
+          <p class="section-sub">Um hábito simples por vez. Use as setas ou os pontos para navegar.</p>
+        </header>
+
+        <div class="carousel" role="region" aria-roledescription="carrossel" aria-label="Hábitos do dia">
+          <div class="carousel-viewport" id="carrossel-viewport" aria-live="off">
+            <div class="carousel-track" id="carrossel-track">
+              <article class="slide" role="group" aria-roledescription="slide" aria-label="1 de 5">
+                <img src="img/agua.svg" alt="Gota de água" loading="lazy" width="640" height="400">
+                <div class="slide-text">
+                  <h3>Comece o dia com água</h3>
+                  <p>Antes do café, beba um copo de água. É um gesto pequeno que lembra o corpo de que o dia começou.</p>
+                </div>
+              </article>
+              <article class="slide" role="group" aria-roledescription="slide" aria-label="2 de 5">
+                <img src="img/movimento.svg" alt="Figura em movimento" loading="lazy" width="640" height="400">
+                <div class="slide-text">
+                  <h3>Dez minutos de caminhada</h3>
+                  <p>Depois do almoço, caminhe dez minutos. Ajuda a digestão, desperta a mente e soma na sua meta semanal.</p>
+                </div>
+              </article>
+              <article class="slide" role="group" aria-roledescription="slide" aria-label="3 de 5">
+                <img src="img/mente.svg" alt="Flor de lótus" loading="lazy" width="640" height="400">
+                <div class="slide-text">
+                  <h3>Respire por dois minutos</h3>
+                  <p>Inspire contando até quatro, segure um instante e solte devagar contando até seis. Repita por dois minutos.</p>
+                </div>
+              </article>
+              <article class="slide" role="group" aria-roledescription="slide" aria-label="4 de 5">
+                <img src="img/comida.svg" alt="Tigela de frutas" loading="lazy" width="640" height="400">
+                <div class="slide-text">
+                  <h3>Coloque cor no prato</h3>
+                  <p>Tente incluir pelo menos três cores diferentes de vegetais ou frutas na refeição principal.</p>
+                </div>
+              </article>
+              <article class="slide" role="group" aria-roledescription="slide" aria-label="5 de 5">
+                <img src="img/sono.svg" alt="Lua e estrelas" loading="lazy" width="640" height="400">
+                <div class="slide-text">
+                  <h3>Desligue as telas</h3>
+                  <p>Uma hora antes de dormir, guarde o celular. Leia, alongue ou ouça uma música tranquila.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="carousel-controls">
+            <button class="btn-icon" id="car-prev" aria-label="Slide anterior">Anterior</button>
+            <div class="dots" id="car-dots" role="group" aria-label="Escolher slide"></div>
+            <button class="btn-icon" id="car-pause" aria-pressed="false">Pausar</button>
+            <button class="btn-icon" id="car-next" aria-label="Próximo slide">Próximo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PLANOS ===================== -->
+    <section id="planos" class="section">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Planos</p>
+          <h2>Escolha o plano ideal para você</h2>
+          <p class="section-sub">Comece de graça e evolua quando quiser. Este é um projeto acadêmico: nenhuma cobrança real é feita.</p>
+        </header>
+
+        <div class="grid plans">
+          <article class="plan" aria-labelledby="plano-gratis">
+            <h3 id="plano-gratis">Gratuito</h3>
+            <p class="plan-desc">Para conhecer e dar os primeiros passos.</p>
+            <p class="price"><span class="price-value">R$ 0</span><span class="price-per">/mês</span></p>
+            <ul class="check-list">
+              <li>Guia dos 6 pilares do autocuidado</li>
+              <li>Dicas por perfil (mulheres e homens)</li>
+              <li>Calculadoras de água e IMC</li>
+              <li>Desafio de 7 dias</li>
+              <li>Dica semanal por e-mail</li>
+              <li class="off">Treinos de academia</li>
+              <li class="off">Acompanhamento de progresso</li>
+            </ul>
+            <button class="btn btn-outline" data-plano="Gratuito">Escolher Gratuito</button>
+          </article>
+
+          <article class="plan plan-featured" aria-labelledby="plano-essencial">
+            <p class="badge">Mais escolhido</p>
+            <h3 id="plano-essencial">Essencial</h3>
+            <p class="plan-desc">Para criar uma rotina e manter a constância.</p>
+            <p class="price"><span class="price-value">R$ 29,90</span><span class="price-per">/mês</span></p>
+            <ul class="check-list">
+              <li>Tudo do plano Gratuito</li>
+              <li>Trilhas de 30 dias para mulheres e homens</li>
+              <li>Planner semanal de hábitos</li>
+              <li>3 treinos iniciantes de academia</li>
+              <li>Lembretes de água, pausas e sono</li>
+              <li>Comunidade de apoio</li>
+              <li class="off">Plano de treino personalizado</li>
+            </ul>
+            <button class="btn btn-primary" data-plano="Essencial">Escolher Essencial</button>
+          </article>
+
+          <article class="plan" aria-labelledby="plano-premium">
+            <h3 id="plano-premium">Premium</h3>
+            <p class="plan-desc">Para quem quer acompanhamento completo.</p>
+            <p class="price"><span class="price-value">R$ 49,90</span><span class="price-per">/mês</span></p>
+            <ul class="check-list">
+              <li>Tudo do plano Essencial</li>
+              <li>Plano de treino personalizado por nível e objetivo</li>
+              <li>Cardápio semanal educativo</li>
+              <li>Relatórios de evolução</li>
+              <li>1 orientação online por mês com profissional</li>
+              <li>Conteúdos exclusivos e suporte prioritário</li>
+            </ul>
+            <button class="btn btn-outline" data-plano="Premium">Escolher Premium</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTATO ===================== -->
+    <section id="contato" class="section section-alt">
+      <div class="container contact-grid">
+        <div>
+          <p class="eyebrow">Contato</p>
+          <h2>Fale com a gente</h2>
+          <p class="section-sub">Tem dúvidas, sugestões ou quer assinar um plano? Preencha o formulário. Todos os campos com asterisco (*) são obrigatórios.</p>
+          <ul class="contact-info">
+            <li><strong>E-mail:</strong> <a href="mailto:luiz.bandeira@sempreceub.com">luiz.bandeira@sempreceub.com</a></li>
+            <li><strong>Atendimento:</strong> segunda a sexta, das 9h às 18h</li>
+            <li><strong>Local:</strong> Brasília, DF</li>
+          </ul>
+        </div>
+
+        <form id="form-contato" class="contact-form" novalidate>
+          <div class="field">
+            <label for="nome">Nome completo *</label>
+            <input type="text" id="nome" name="nome" autocomplete="name" required minlength="3" aria-describedby="erro-nome">
+            <p class="field-error" id="erro-nome"></p>
+          </div>
+          <div class="field">
+            <label for="email">E-mail *</label>
+            <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="erro-email">
+            <p class="field-error" id="erro-email"></p>
+          </div>
+          <div class="field">
+            <label for="plano">Plano de interesse *</label>
+            <select id="plano" name="plano" required aria-describedby="erro-plano">
+              <option value="">Selecione...</option>
+              <option value="Gratuito">Gratuito - R$ 0</option>
+              <option value="Essencial">Essencial - R$ 29,90/mês</option>
+              <option value="Premium">Premium - R$ 49,90/mês</option>
+              <option value="Apenas dúvida">Apenas uma dúvida</option>
+            </select>
+            <p class="field-error" id="erro-plano"></p>
+          </div>
+          <fieldset class="field">
+            <legend>Como prefere ser contactado?</legend>
+            <label class="inline"><input type="radio" name="retorno" value="E-mail" checked> E-mail</label>
+            <label class="inline"><input type="radio" name="retorno" value="Telefone"> Telefone</label>
+          </fieldset>
+          <div class="field">
+            <label for="mensagem">Mensagem *</label>
+            <textarea id="mensagem" name="mensagem" rows="5" required minlength="10" aria-describedby="erro-mensagem"></textarea>
+            <p class="field-error" id="erro-mensagem"></p>
+          </div>
+          <div class="field">
+            <label class="inline"><input type="checkbox" id="aceite" name="aceite" required aria-describedby="erro-aceite"> Concordo em receber respostas por e-mail *</label>
+            <p class="field-error" id="erro-aceite"></p>
+          </div>
+          <button type="submit" class="btn btn-primary">Enviar mensagem</button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="brand footer-brand"><span class="brand-mark" aria-hidden="true">E</span> Equilíbrio</p>
+        <p>Autocuidado simples, acessível e para todo mundo.</p>
+      </div>
+      <nav aria-label="Links do rodapé">
+        <h2 class="footer-title">Navegue</h2>
+        <ul>
+          <li><a href="#basico">Ensinamentos básicos</a></li>
+          <li><a href="#perfil">Mulheres e homens</a></li>
+          <li><a href="#academia">Academia</a></li>
+          <li><a href="#planos">Planos</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-title">Aviso importante</h2>
+        <p>O conteúdo deste site é educativo e não substitui a avaliação de médicos, nutricionistas, psicólogos ou educadores físicos.</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Equilíbrio. Projeto acadêmico de Desenvolvimento de Interfaces, desenvolvido por Luiz Henrique Correia Bandeira.</p>
+      <a href="#inicio">Voltar ao topo</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
