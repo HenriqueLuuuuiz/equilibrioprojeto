@@ -6,7 +6,7 @@ Projeto Final de **Desenvolvimento de Interfaces 2/2026** (Prof. Dr. Felipe Bati
 
 O que é?
 
-O Equilíbrio é um site de autocuidado, desenvolvido como projeto acadêmico da disciplina de Desenvolvimento de Interfaces. Ele reúne dicas sobre sono, hidratação, alimentação, movimento, saúde mental e higiene e pele, com conteúdos para mulheres e homens e orientações para quem está começando na academia.
+O Equilíbrio é um site de autocuidado, ele reúne dicas sobre sono, hidratação, alimentação, movimento, saúde mental e higiene e pele, com conteúdos para mulheres e homens e orientações para quem está começando na academia.
 
 O site também oferece calculadoras de água diária e de IMC, sugestão de treino semanal, carrossel de hábitos, planos, formulário de contato, login simulado e recursos de acessibilidade. Foi feito com HTML, CSS e JavaScript puros, sem frameworks.
 
