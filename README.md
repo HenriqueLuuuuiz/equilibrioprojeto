@@ -4,7 +4,28 @@ Projeto Final de **Desenvolvimento de Interfaces 2/2026** (Prof. Dr. Felipe Bati
 
 **Autor:** Luiz Henrique Correia Bandeira  |  **RA:** 22610001
 
-O Equilíbrio é um site informativo sobre autocuidado. Ele reúne ensinamentos básicos, dicas separadas para mulheres e para homens, orientações de academia, três planos de acompanhamento (um gratuito e dois pagos) e uma área de acessibilidade completa. O projeto foi feito apenas com **HTML, CSS e JavaScript puros**, sem frameworks e sem bibliotecas externas.
+O que é?
+
+O Equilíbrio é um site de autocuidado, desenvolvido como projeto acadêmico da disciplina de Desenvolvimento de Interfaces. Ele reúne dicas sobre sono, hidratação, alimentação, movimento, saúde mental e higiene e pele, com conteúdos para mulheres e homens e orientações para quem está começando na academia.
+
+O site também oferece calculadoras de água diária e de IMC, sugestão de treino semanal, carrossel de hábitos, planos, formulário de contato, login simulado e recursos de acessibilidade. Foi feito com HTML, CSS e JavaScript puros, sem frameworks.
+
+O que faz?
+
+O Equilíbrio ajuda a pessoa a começar e manter uma rotina de autocuidado. Nele, é possível:
+
+consultar os 6 pilares do autocuidado e uma rotina básica de 4 passos;
+pesquisar dicas nas abas Mulheres e Homens;
+calcular a quantidade diária de água e o IMC;
+ver uma sugestão de treino de 2 a 5 dias por semana;
+navegar por hábitos diários em um carrossel;
+comparar planos e enviar uma mensagem de contato;
+criar uma conta e entrar (simulação no navegador);
+alternar entre modo claro e escuro e ajustar a acessibilidade.
+
+Qual o valor/diferencial?
+
+O diferencial é reunir, em um só lugar e com linguagem simples, informações e ferramentas práticas de autocuidado para diferentes perfis. O site dá atenção especial à acessibilidade, com tamanho de texto ajustável, alto contraste, escala de cinza, fonte para dislexia, guia de leitura, leitura em voz alta e navegação por teclado. Também se adapta a computadores e celulares.
 
 > Aviso: o conteúdo é educativo e não substitui a avaliação de profissionais de saúde. Os planos e o formulário de contato são uma simulação acadêmica e nenhuma cobrança ou envio real é feito.
 
