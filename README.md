@@ -23,7 +23,7 @@ comparar planos e enviar uma mensagem de contato;
 criar uma conta e entrar (simulação no navegador);
 alternar entre modo claro e escuro e ajustar a acessibilidade.
 
-Qual o valor/diferencial?
+Qual o diferencial?
 
 O diferencial é reunir, em um só lugar e com linguagem simples, informações e ferramentas práticas de autocuidado para diferentes perfis. O site dá atenção especial à acessibilidade, com tamanho de texto ajustável, alto contraste, escala de cinza, fonte para dislexia, guia de leitura, leitura em voz alta e navegação por teclado. Também se adapta a computadores e celulares.
 
